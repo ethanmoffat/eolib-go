@@ -10,6 +10,8 @@ yanked: they were tagged without changing the module path, so Go never accepted 
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-16
+
 ### Updated
 - Pulled in changes for eo-protocol, with impact to generated code:
     - [Change inn alternate_spawn_enabled to alternate_spawn_level](https://github.com/cirras/eo-protocol/commit/7fe75e651e11ef04ff5b6aca37c34c8d5517e9eb): `InnRecord.AlternateSpawnEnabled` (bool) is now `InnRecord.AlternateSpawnLevel` (char). Players at or above this level respawn at the alternate spawn point; 0 disables it.
@@ -233,7 +235,8 @@ Initial release.
     - Verifying server hash
 - Helper functions for converting a packet ID to a strongly-typed implementation of the `net.Packet` interface.
 
-[Unreleased]: https://github.com/ethanmoffat/eolib-go/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/ethanmoffat/eolib-go/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/ethanmoffat/eolib-go/releases/tag/v3.4.0
 [3.3.0]: https://github.com/ethanmoffat/eolib-go/releases/tag/v3.3.0
 [3.2.2]: https://github.com/ethanmoffat/eolib-go/releases/tag/v3.2.2
 [3.2.1]: https://github.com/ethanmoffat/eolib-go/releases/tag/v3.2.1
