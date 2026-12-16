@@ -234,19 +234,19 @@ func (s *InnQuestionRecord) Deserialize(reader *data.EoReader) (err error) {
 type InnRecord struct {
 	byteSize int
 
-	BehaviorId            int // Behavior ID of the NPC that runs the inn. 0 for default inn.
-	Name                  string
-	SpawnMap              int  // ID of the map the player is sent to after respawning.
-	SpawnX                int  // X coordinate of the map the player is sent to after respawning.
-	SpawnY                int  // Y coordinate of the map the player is sent to after respawning.
-	SleepMap              int  // ID of the map the player is sent to after sleeping at the inn.
-	SleepX                int  // X coordinate of the map the player is sent to after sleeping at the inn.
-	SleepY                int  // Y coordinate of the map the player is sent to after sleeping at the inn.
-	AlternateSpawnEnabled bool // Flag for an alternate spawn point. If true, the server will use this alternate spawn map, x, and, y based on some other condition. In the official server, this is used to respawn new characters on the noob island until they reach a certain level.
-	AlternateSpawnMap     int
-	AlternateSpawnX       int
-	AlternateSpawnY       int
-	Questions             []InnQuestionRecord
+	BehaviorId          int // Behavior ID of the NPC that runs the inn. 0 for default inn.
+	Name                string
+	SpawnMap            int // ID of the map the player is sent to after respawning.
+	SpawnX              int // X coordinate of the map the player is sent to after respawning.
+	SpawnY              int // Y coordinate of the map the player is sent to after respawning.
+	SleepMap            int // ID of the map the player is sent to after sleeping at the inn.
+	SleepX              int // X coordinate of the map the player is sent to after sleeping at the inn.
+	SleepY              int // Y coordinate of the map the player is sent to after sleeping at the inn.
+	AlternateSpawnLevel int // Level from which the alternate spawn point is used. Players at or above this level respawn at the alternate spawn map, x and y instead of the regular spawn point. 0 disables the alternate spawn. In the official server, this is used to respawn new characters on the noob island until they reach a certain level.
+	AlternateSpawnMap   int
+	AlternateSpawnX     int
+	AlternateSpawnY     int
+	Questions           []InnQuestionRecord
 }
 
 // ByteSize gets the deserialized size of this object. This value is zero for an object that was not deserialized from data.
@@ -294,16 +294,10 @@ func (s *InnRecord) Serialize(writer *data.EoWriter) (err error) {
 	if err = writer.AddChar(s.SleepY); err != nil {
 		return
 	}
-	// AlternateSpawnEnabled : field : bool
-	if s.AlternateSpawnEnabled {
-		err = writer.AddChar(1)
-	} else {
-		err = writer.AddChar(0)
-	}
-	if err != nil {
+	// AlternateSpawnLevel : field : char
+	if err = writer.AddChar(s.AlternateSpawnLevel); err != nil {
 		return
 	}
-
 	// AlternateSpawnMap : field : short
 	if err = writer.AddShort(s.AlternateSpawnMap); err != nil {
 		return
@@ -357,12 +351,8 @@ func (s *InnRecord) Deserialize(reader *data.EoReader) (err error) {
 	s.SleepX = reader.GetChar()
 	// SleepY : field : char
 	s.SleepY = reader.GetChar()
-	// AlternateSpawnEnabled : field : bool
-	if boolVal := reader.GetChar(); boolVal > 0 {
-		s.AlternateSpawnEnabled = true
-	} else {
-		s.AlternateSpawnEnabled = false
-	}
+	// AlternateSpawnLevel : field : char
+	s.AlternateSpawnLevel = reader.GetChar()
 	// AlternateSpawnMap : field : short
 	s.AlternateSpawnMap = reader.GetShort()
 	// AlternateSpawnX : field : char

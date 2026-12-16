@@ -10,6 +10,9 @@ yanked: they were tagged without changing the module path, so Go never accepted 
 
 ## [Unreleased]
 
+### Changed
+- `InnRecord.AlternateSpawnEnabled` (bool) is now `AlternateSpawnLevel` (char), following the eo-protocol update. Players at or above this level respawn at the alternate spawn point; 0 disables it.
+
 ## [3.3.0] - 2026-10-02
 
 ### Added
